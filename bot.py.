@@ -1,0 +1,29 @@
+import os
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
+from telegram.ext import Application, CommandHandler, ContextTypes
+
+TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    text = (
+        "Добро пожаловать Soviet Market ♥️\n"
+        "К сожалению, на данный момент проект находится в разработке."
+    )
+    keyboard = [[
+        InlineKeyboardButton(
+            "Открыть Soviet Market",
+            web_app=WebAppInfo(url="https://telegramstgh.github.io/SovietMarket/")
+        )
+    ]]
+    await update.message.reply_text(
+        text,
+        reply_markup=InlineKeyboardMarkup(keyboard)
+    )
+
+def main():
+    app = Application.builder().token(TOKEN).build()
+    app.add_handler(CommandHandler("start", start))
+    app.run_polling()
+
+if __name__ == "__main__":
+    main()
